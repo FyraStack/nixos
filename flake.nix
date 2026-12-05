@@ -2,7 +2,7 @@
   description = "Minimal x86_64 NixOS cloud image for Proxmox with cloud-init";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05"; # Change me on NixOS upgrades!
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11"; # Change me on NixOS upgrades!
   };
 
   outputs =
