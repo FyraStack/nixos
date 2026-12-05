@@ -38,7 +38,7 @@ nix build .#qcow2-compressed
 The resulting image will be available under `result/`, with a filename similar to:
 
 ```text
-nixos-cloud-proxmox-26.05.DATE.HASH-x86_64.qcow2
+nixos-cloud-proxmox-26.11.DATE.HASH-x86_64.qcow2
 ```
 
 You can also build the native Proxmox VMA backup artifact exposed by nixpkgs' Proxmox image module:

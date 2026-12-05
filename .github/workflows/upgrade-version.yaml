@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  NIXOS_RELEASES_API_URL: "https://endoflife.date/api/v1/products/nixos/"
+  NIXPKGS_REPO_URL: "https://github.com/NixOS/nixpkgs"
   GITHUB_COMMITTER_EMAIL: "github-actions[bot]@users.noreply.github.com"
   GITHUB_COMMITTER_NAME: "github-actions[bot]"
 
@@ -40,16 +40,12 @@ jobs:
           echo "CURRENT_NIXOS_VERSION=${version}" >> $GITHUB_ENV
       - name: Find the latest available NixOS version
         run: |
-          # ASSUMPTION: .results.releases is in reverse chronological order!
-          # Find latest release that actually has been released
-          today_date=$(date +%F) # For consistency
-          latest_release=$(curl -s "${NIXOS_RELEASES_API_URL}" | jq -r \
-            --arg today "$today_date" \
-            '.result.releases[] | select(.releaseDate <= $today) | .name' \
-            | head -n 1)
+          latest_release=$(git ls-remote --heads "${NIXPKGS_REPO_URL}" 'refs/heads/nixos-[0-9][0-9].[0-9][0-9]' \
+            | sed -E 's|.*refs/heads/nixos-||' \
+            | sort -V | tail -n 1)
 
           if [[ -z "${latest_release}" ]] ; then
-              echo "Error: No NixOS release is available to use for today ($today_date)! Is your time set correctly?" >&2
+              echo "Error: could not find any nixos-YY.MM branch in ${NIXPKGS_REPO_URL}" >&2
               exit 1
           fi
 
