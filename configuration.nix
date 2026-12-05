@@ -39,7 +39,7 @@
 
   # Build a small reusable base image. When Proxmox grows the attached disk,
   # expand the root partition and filesystem during the first boot.
-  virtualisation.diskSize = 4096;
+  virtualisation.diskSize = "auto";
 
   boot = {
     growPartition = true;
