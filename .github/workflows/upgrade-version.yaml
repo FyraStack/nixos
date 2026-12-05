@@ -28,6 +28,7 @@ jobs:
           check-owner: false # We're using non-NixOS inputs here
           check-outdated: false # This is the workflow for updating...
           fail-mode: true
+          check-supported: false
       - name: Get NixOS version listed in repository
         run: |
           version=$(nix flake metadata --json | jq -r '

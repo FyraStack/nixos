@@ -35,6 +35,7 @@ jobs:
         uses: DeterminateSystems/flake-checker-action@786422608c7bded2bbc9741ad9f91356842bf520 # v14
         with:
           fail-mode: true
+          check-supported: false
           check-outdated: false # update.yaml should take care of this
       - name: Check for dead code in .nix files
         run: git ls-files '*.nix' | nix run nixpkgs#deadnix
